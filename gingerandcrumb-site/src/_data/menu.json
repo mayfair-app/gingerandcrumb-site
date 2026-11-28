@@ -122,10 +122,10 @@
         },
         {
           "name": "Occhi di Bue",
-          "description": "Buttery shortbread sandwich cookies with a jam-filled window, dusted with icing sugar.",
+          "description": "Buttery shortbread sandwich cookies with a heart window, filled and dusted with icing sugar.",
           "price": "Ask for pricing",
           "icon": "cookie",
-          "photo": "",
+          "photo": "/images/menu/occhi-di-bue.jpg",
           "available": true
         }
       ]
