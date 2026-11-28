@@ -8,7 +8,7 @@
           "description": "Brown butter, chunks of semi-sweet chocolate, flaky salt.",
           "price": "$18 / dozen",
           "icon": "cookie",
-          "photo": "",
+          "photo": "/images/menu/choc-chip.jpg",
           "available": true
         },
         {
@@ -32,7 +32,7 @@
           "description": "Fudgy chocolate cookies rolled in icing sugar so they crackle as they bake.",
           "price": "$15 / dozen",
           "icon": "cookie",
-          "photo": "",
+          "photo": "/images/menu/crinkle.jpg",
           "available": true
         },
         {
@@ -48,7 +48,7 @@
           "description": "Soft cookies loaded with candy-coated mini eggs.",
           "price": "$22 / dozen",
           "icon": "cookie",
-          "photo": "",
+          "photo": "/images/menu/mini-egg.jpg",
           "available": true
         },
         {
@@ -56,7 +56,7 @@
           "description": "Soft cookies made with Biscoff cookie butter and crumbled Biscoff.",
           "price": "$22 / dozen",
           "icon": "cookie",
-          "photo": "",
+          "photo": "/images/menu/biscoff.jpg",
           "available": true
         },
         {
@@ -109,7 +109,7 @@
           "description": "Soft lemon knot cookies with a sweet lemon glaze and sprinkles.",
           "price": "$20 / dozen",
           "icon": "cookie",
-          "photo": "",
+          "photo": "/images/menu/anginetti.jpg",
           "available": true
         },
         {
@@ -162,7 +162,7 @@
           "description": "Sold by the dozen. Choose original, Oreo, Mini Egg or Biscoff.",
           "price": "Ask for pricing",
           "icon": "cake",
-          "photo": "",
+          "photo": "/images/menu/mini-cheesecakes.jpg",
           "available": true
         }
       ]

@@ -86,9 +86,9 @@ permalink: /index.html
   <div class="wrap">
     <div class="feat-head"><span class="k">A little love in every batch</span><h2>Our favourites</h2></div>
     <div class="feat-grid">
-      <a class="feat" href="#special"><span class="feat-img"><img src="/images/photos/crinkle.jpg" alt="Chocolate crinkle cookies dusted with icing sugar" loading="lazy" width="1200" height="1209"></span><span class="feat-body"><span class="feat-tag">Holiday</span><b>{{ holiday.title if holiday.show else "Holiday Cookie Box" }}</b><span>Gift-ready, tied with a ribbon</span><span class="feat-cta">Reserve yours →</span></span></a>
-      <a class="feat" href="#menu"><span class="feat-img"><img src="/images/preview/biscotti-orange.jpg" alt="Italian biscotti on a wooden board" loading="lazy" width="1400" height="934"></span><span class="feat-body"><span class="feat-tag">Italian</span><b>Italian cookie trays</b><span>Biscotti, amaretti, pizzelle and more</span><span class="feat-cta">See the menu →</span></span></a>
-      <a class="feat" href="#menu"><span class="feat-img"><img src="/images/photos/biscoff-cheesecakes.jpg" alt="Biscoff mini cheesecakes with caramel drizzle" loading="lazy" width="1200" height="1600"></span><span class="feat-body"><span class="feat-tag">Celebrations</span><b>Cheesecakes</b><span>Classic, mini, ricotta or seasonal</span><span class="feat-cta">See the menu →</span></span></a>
+      <a class="feat" href="#special"><span class="feat-img"><img src="/images/photos/crinkle-top.jpg" alt="Chocolate crinkle cookies dusted with icing sugar" loading="lazy"></span><span class="feat-body"><span class="feat-tag">Holiday</span><b>{{ holiday.title if holiday.show else "Holiday Cookie Box" }}</b><span>Gift-ready, tied with a ribbon</span><span class="feat-cta">Reserve yours →</span></span></a>
+      <a class="feat" href="#menu"><span class="feat-img"><img src="/images/photos/anginetti-card.jpg" alt="Anginetti cookies with pink and white sprinkles" loading="lazy" width="1000" height="1250"></span><span class="feat-body"><span class="feat-tag">Italian</span><b>Italian cookie trays</b><span>Biscotti, amaretti, pizzelle and more</span><span class="feat-cta">See the menu →</span></span></a>
+      <a class="feat" href="#menu"><span class="feat-img"><img src="/images/photos/cheesecake-close.jpg" alt="Biscoff mini cheesecakes with caramel drizzle" loading="lazy"></span><span class="feat-body"><span class="feat-tag">Celebrations</span><b>Cheesecakes</b><span>Classic, mini, ricotta or seasonal</span><span class="feat-cta">See the menu →</span></span></a>
     </div>
   </div>
 </section>
@@ -97,14 +97,14 @@ permalink: /index.html
   <h2 class="strip-title">The best things in life are <em>sweet</em></h2>
   <div class="strip-row">
     <div class="strip-track">
-      {%- set stripA = ["choc-chip","mini-egg-close","crinkle","biscoff-cheesecakes","mini-egg-rack","choc-chip-wide"] -%}
+      {%- set stripA = ["choc-chip","anginetti","crinkle-close","biscoff-cookies","mini-egg-few","cheesecake-close"] -%}
       {%- set doodles = ["cookie","heart","cake","cupcake","ginger","box"] -%}
       {% for pass in [1,2] %}{% for f in stripA %}<figure{% if pass == 2 %} aria-hidden="true"{% endif %}><img src="/images/photos/{{ f }}.jpg" alt="{% if pass == 1 %}Fresh bakes from Ginger &amp; Crumb{% endif %}" loading="lazy"></figure><span class="doodle" aria-hidden="true"><svg viewBox="0 0 100 100">{{ (icons[doodles[loop.index0]] or icons.heart) | safe }}</svg></span>{% endfor %}{% endfor %}
     </div>
   </div>
   <div class="strip-row rev">
     <div class="strip-track">
-      {%- set stripB = ["spread","mini-egg","biscoff-cheesecakes-wide","choc-chip-wide","crinkle","mini-egg-close"] -%}
+      {%- set stripB = ["spread","mini-egg","crinkle-top","biscoff-cheesecakes-wide","anginetti","choc-chip-wide"] -%}
       {% for pass in [1,2] %}{% for f in stripB %}<figure aria-hidden="true"><img src="/images/photos/{{ f }}.jpg" alt="" loading="lazy"></figure>{% endfor %}{% endfor %}
     </div>
   </div>
@@ -170,7 +170,7 @@ permalink: /index.html
 {% endif %}
 
 <section class="celebrate" aria-label="Celebrate with Ginger &amp; Crumb">
-  <div class="celebrate-img"><img src="/images/photos/mini-egg.jpg" alt="Mini Egg chocolate chip cookies on a cooling rack" loading="lazy"></div>
+  <div class="celebrate-img"><img src="/images/photos/cheesecake-close.jpg" alt="Biscoff mini cheesecake with caramel drizzle" loading="lazy"></div>
   <div class="celebrate-card paper scallop">
     <span class="k">Showers · baptisms · weddings · birthdays</span>
     <h2>Celebrate with something <em>sweet</em></h2>
