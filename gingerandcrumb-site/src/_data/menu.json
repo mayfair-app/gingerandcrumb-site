@@ -78,7 +78,12 @@
           "price": "$18 / dozen",
           "icon": "bar",
           "photo": "",
-          "available": true
+          "available": true,
+          "options": [
+            "Plain",
+            "Chocolate-dipped",
+            "Anise"
+          ]
         },
         {
           "name": "Bocconotti",
@@ -86,7 +91,12 @@
           "price": "$30 / dozen",
           "icon": "pie",
           "photo": "",
-          "available": true
+          "available": true,
+          "options": [
+            "Jam",
+            "Chocolate",
+            "Ricotta"
+          ]
         },
         {
           "name": "Amaretti",
@@ -102,7 +112,12 @@
           "price": "$18 / dozen",
           "icon": "cookie",
           "photo": "/images/menu/pizzelle.jpg",
-          "available": true
+          "available": true,
+          "options": [
+            "Plain",
+            "White chocolate dipped",
+            "Pink chocolate dipped"
+          ]
         },
         {
           "name": "Anginetti",
@@ -139,7 +154,11 @@
           "price": "6\" $45 · 9\" $70",
           "icon": "cake",
           "photo": "",
-          "available": true
+          "available": true,
+          "options": [
+            "Plain",
+            "Fruit topping"
+          ]
         },
         {
           "name": "Italian ricotta cheesecake",
@@ -163,7 +182,13 @@
           "price": "Ask for pricing",
           "icon": "cake",
           "photo": "/images/menu/mini-cheesecakes.jpg",
-          "available": true
+          "available": true,
+          "options": [
+            "Original",
+            "Oreo",
+            "Mini Egg",
+            "Biscoff"
+          ]
         }
       ]
     },

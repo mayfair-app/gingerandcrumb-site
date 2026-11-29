@@ -207,14 +207,25 @@ footer .cols{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-
 .pick-item:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
 .basket{display:grid;gap:10px;background:var(--pink-soft);border-radius:16px;padding:14px}
 .basket-empty{margin:0;color:var(--muted);font-size:.92rem}
-.basket-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.basket-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .basket-name{margin:0;font-weight:800}
 .basket-row input{width:100%;box-sizing:border-box}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){.basket-row{grid-template-columns:1fr}}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .basket-box{grid-template-columns:minmax(0,1.1fr) minmax(0,2.3fr)}
-.box-picks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.box-picks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .box-picks-h{grid-column:1/-1;margin:4px 0 0;font-weight:800;font-size:.92rem}
-.box-picks select{width:100%}
-@media (max-width:640px){.basket-box{grid-template-columns:1fr}.box-picks{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips-flav{grid-column:2}
+.chips-h{font-size:.82rem;font-weight:800;color:var(--muted);margin-right:4px}
+.chip{position:relative;display:inline-flex;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.88rem;transition:background .2s,border-color .2s,color .2s}
+.chip:hover span{border-color:var(--coral)}
+.chip input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.basket .chip span{background:var(--pink-soft)}
+.basket .chip input:checked+span{background:var(--coral)}
+.need-qty{grid-column:2;margin:0;font-size:.8rem;font-weight:800;color:var(--coral)}
+@media (max-width:640px){.basket-box{grid-template-columns:1fr}.chips-flav,.need-qty{grid-column:1}}

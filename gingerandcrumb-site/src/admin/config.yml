@@ -49,6 +49,7 @@ collections:
                   - { label: "Description", name: description, widget: text }
                   - { label: "Price (e.g. $24 / dozen)", name: price, widget: string }
                   - { label: "Available", name: available, widget: boolean, default: true }
+                  - { label: "Flavour choices on the order form (optional)", name: options, widget: list, required: false }
                   - { label: "Photo (optional, square works best)", name: photo, widget: image, required: false }
                   - { label: "Drawing (used when there's no photo)", name: icon, widget: select, default: "cookie", options: ["cookie", "ginger", "cupcake", "cake", "heart", "loaf", "pie", "bar", "box"] }
 
