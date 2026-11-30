@@ -30,7 +30,7 @@ permalink: /index.html
       {% if giveaway.promote %}<li><a class="nav-gw" href="/giveaway/">Giveaway</a></li>{% endif %}
       <li><a href="#menu">Menu</a></li>
       {% if testimonials.show %}<li><a href="#reviews">Reviews</a></li>{% endif %}
-      <li><a href="#request">Special requests</a></li>
+      <li><a href="#request">Events</a></li>
       {% if availability.show %}<li><a href="#availability">Availability</a></li>{% endif %}
       {% if holiday.show %}<li><a href="#special">{{ holiday.title | replace("The ", "") }}</a></li>{% endif %}
       <li><a href="#faq">FAQ</a></li>
@@ -181,29 +181,29 @@ permalink: /index.html
 
 <section id="request">
   <div class="wrap"><div class="paper sheet">
-    <div class="title"><span class="k">Special requests</span><h2>{{ s.request_title or "Craving something not on the menu?" }}</h2><p>{{ s.request_intro }}</p></div>
+    <div class="title"><span class="k">Weddings · Baptisms · Showers</span><h2>{{ s.request_title or "Planning a wedding, baptism or shower?" }}</h2><p>{{ s.request_intro }}</p></div>
     <div class="request-grid">
       <div class="request-side">
-        <h3>Ideas I love making</h3>
+        <h3>Perfect for</h3>
         <ul>
-          <li>Family recipes and nonna's favourites</li>
-          <li>Regional Italian cookies and pastries</li>
-          <li>Mixed cookie trays for weddings, showers and holidays</li>
-          <li>Gluten-free or egg-free versions, when possible</li>
+          <li>Weddings and bridal showers</li>
+          <li>Baptisms and First Communions</li>
+          <li>Baby showers and birthdays</li>
+          <li>Holiday parties and big family gatherings</li>
         </ul>
-        <p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">Please send requests at least {{ s.lead_time_custom }} before you need them.</p>
+        <p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">Please send event requests at least {{ s.lead_time_custom }} before your event.</p>
       </div>
       <form class="request-form" action="https://formspree.io/f/{{ s.formspree_id }}" method="POST">
-        <input type="hidden" name="_subject" value="New special request: {{ s.business_name }}">
-        <input type="hidden" name="Request type" value="Special dessert request">
+        <input type="hidden" name="_subject" value="New event request: {{ s.business_name }}">
+        <input type="hidden" name="Request type" value="Event order">
         <div class="field"><label for="r-name">Full name</label><input id="r-name" name="Name" type="text" autocomplete="name" required></div>
         <div class="field"><label for="r-phone">Phone number</label><input id="r-phone" name="Phone" type="tel" autocomplete="tel" required></div>
         <div class="field full"><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="field full"><label for="r-dessert">What dessert would you like?</label><input id="r-dessert" name="Requested dessert" type="text" placeholder="e.g. sfogliatelle, cannoli, a family recipe" required></div>
-        <div class="field"><label for="r-qty">How many / how many guests?</label><input id="r-qty" name="Quantity or guests" type="text" placeholder="e.g. 3 dozen, 40 guests" required></div>
-        <div class="field"><label for="r-date">Date needed</label><input id="r-date" name="Date needed" type="date" required></div>
-        <div class="field full"><label for="r-details">Details <span class="hint">(flavours, occasion, allergies, budget, or a link to a photo or recipe)</span></label><textarea id="r-details" name="Request details"></textarea></div>
-        <div class="submit-row"><button class="btn" type="submit">Send my request</button><p>I'll reply within 48 hours{% if s.email %}, or email <a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}.</p></div>
+        <div class="field full"><label for="r-dessert">What would you like for your event?</label><input id="r-dessert" name="Requested desserts" type="text" placeholder="e.g. a mixed cookie tray, Italian cookies, cheesecakes" required></div>
+        <div class="field"><label for="r-qty">Number of guests</label><input id="r-qty" name="Guests" type="text" placeholder="e.g. 80 guests" required></div>
+        <div class="field"><label for="r-date">Event date</label><input id="r-date" name="Event date" type="date" required></div>
+        <div class="field full"><label for="r-details">Details <span class="hint">(occasion, colours or theme, allergies, budget, or a link to a photo)</span></label><textarea id="r-details" name="Request details"></textarea></div>
+        <div class="submit-row"><button class="btn" type="submit">Request a quote</button><p>I'll reply within 48 hours{% if s.email %}, or email <a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}.</p></div>
       </form>
     </div>
   </div></div>
