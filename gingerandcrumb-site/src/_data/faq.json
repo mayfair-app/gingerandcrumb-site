@@ -2,7 +2,7 @@
   "questions": [
     {
       "q": "How far ahead should I order?",
-      "a": "One week for cookies and loaves. Two weeks for custom orders, cookie trays and special requests. Holiday weeks fill fast, so earlier is better. Last-minute? Send the form anyway and I'll do my best."
+      "a": "One week for cookies and loaves. Two weeks for custom orders, cookie trays and event orders. Holiday weeks fill fast, so earlier is better. Last-minute? Send the form anyway and I'll do my best."
     },
     {
       "q": "Do you deliver?",
@@ -18,7 +18,7 @@
     },
     {
       "q": "Can you make something that isn't on the menu?",
-      "a": "Often, yes. Use the special request form to tell me what you're looking for, whether it's a family favourite or a regional Italian treat, and I'll get back to you with a quote."
+      "a": "Often, yes. Email me or send a message on Instagram with what you're looking for, whether it's a family favourite or a regional Italian treat, and I'll get back to you with a quote."
     },
     {
       "q": "How long do the cookies stay fresh?",
@@ -26,7 +26,7 @@
     },
     {
       "q": "Do you make cookie trays for events?",
-      "a": "Yes. Mixed Italian cookie trays are perfect for showers, weddings, holidays and office gatherings. Send a special request with your date and number of guests."
+      "a": "Yes. Mixed Italian cookie trays are perfect for showers, weddings, holidays and office gatherings. Use the event form with your date and number of guests, and I'll send you a quote."
     }
   ]
 }
