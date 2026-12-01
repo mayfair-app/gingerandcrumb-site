@@ -37,7 +37,7 @@
             {% elif '6 for' in p %}{% set qs = ["6","12","24"] %}
             {% else %}{% set qs = ["1","2","3","4+"] %}{% endif %}
             {% set sid = it.name | slugify %}
-            <div class="basket-row br-{{ sid }}">
+            <div class="basket-row br-{{ sid }}" data-item="{{ it.name }}" data-pick="pk-{{ sid }}" data-price="{{ it.price }}">
               <p class="basket-name">{{ it.name }}</p>
               <div class="chips" role="radiogroup" aria-label="{{ it.name }} quantity">
                 {% for q in qs %}<label class="chip"><input type="radio" name="{{ it.name }}" value="{{ q }}"><span>{{ q }}</span></label>{% endfor %}
@@ -53,7 +53,7 @@
             </div>
             {% endif %}{% endfor %}{% endfor %}
             {% if holiday.show and holiday.add_to_order_form and holiday.claimed < holiday.total %}{% set n = holiday.title %}{% set picked = (picked.push(n), picked) %}{% set sid = n | slugify %}
-            <div class="basket-row basket-box br-{{ sid }}">
+            <div class="basket-row basket-box br-{{ sid }}" data-item="{{ n }}" data-pick="pk-{{ sid }}" data-price="{{ holiday.price }}">
               <p class="basket-name">{{ n }}{% if holiday.price and '[' not in holiday.price %} <span class="hint">{{ holiday.price }} a box</span>{% endif %}</p>
               <div class="chips" role="radiogroup" aria-label="Number of boxes">
                 {% for q in ["1 box","2 boxes","3 boxes","4+ boxes"] %}<label class="chip"><input type="radio" name="{{ n }}" value="{{ q }}"><span>{{ q }}</span></label>{% endfor %}
@@ -75,6 +75,14 @@
               .basket-row:has(.chips:not(.chips-flav) input:checked) .need-qty{display:none}
             }
           </style>
+        </div>
+        <div class="field full order-total" id="order-total" hidden aria-live="polite">
+          <p class="ot-h">Your order</p>
+          <ul class="ot-lines"></ul>
+          <p class="ot-sum"><span>Estimated total</span><b class="ot-amt">$0</b></p>
+          <p class="ot-note hint"></p>
+          <input type="hidden" name="Estimated total" value="">
+          <input type="hidden" name="Price breakdown" value="">
         </div>
         <div class="field full"><span class="label-t" id="occ-label">Occasion <span class="hint">(optional)</span></span>
           <div class="chips" role="radiogroup" aria-labelledby="occ-label">{% for o in ["Birthday","Baby or bridal shower","Holiday","Gift","Just because","Other"] %}<label class="chip"><input type="radio" name="Occasion" value="{{ o }}"><span>{{ o }}</span></label>{% endfor %}</div>
@@ -110,3 +118,72 @@
         <p>I'll text you within 24 hours to confirm. Questions? {% if s.email %}Email <a href="mailto:{{ s.email }}">{{ s.email }}</a> or {% endif %}DM <a href="https://www.instagram.com/{{ s.instagram }}/">@{{ s.instagram }}</a> on Instagram.</p>
       </div>
     </form>
+
+    <style>
+      .order-total{background:#fff8f4;border:2px dashed #e79c98;border-radius:18px;padding:16px 20px}
+      .order-total .ot-h{margin:0 0 6px;font-family:'Gloock',Georgia,serif;font-size:1.25rem;color:#5b3520}
+      .order-total .ot-lines{list-style:none;margin:0;padding:0}
+      .order-total .ot-lines li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #f3c3c0;font-size:.95rem}
+      .order-total .ot-sum{display:flex;justify-content:space-between;margin:10px 0 0;font-size:1.15rem;color:#5b3520}
+      .order-total .ot-sum b{color:#c45a55}
+      .order-total .ot-note{margin:6px 0 0;font-size:.85rem}
+    </style>
+    <script>
+    (function(){
+      var form=document.currentScript.previousElementSibling.previousElementSibling;
+      if(!form||form.tagName!=='FORM') form=document.querySelector('form .basket') && document.querySelector('form .basket').closest('form');
+      if(!form) return;
+      var box=form.querySelector('#order-total'); if(!box) return;
+      var money=function(n){return '$'+(Math.round(n*100)/100).toFixed(n%1?2:0)};
+      function count(q){var m=String(q).match(/(\d+)/);return m?parseInt(m[1],10):0}
+      // Returns {amount, plus} or null when the item has no fixed price
+      function price(p,q){
+        var plus=/\+/.test(q), m;
+        if(/ask/i.test(p)||!/\$/.test(p)) return null;
+        if(/6"/.test(p)){ // cheesecakes: 6" $45 · 9" $70, qty like 2 × 9"
+          var s6=(p.match(/6"\s*\$(\d+(?:\.\d+)?)/)||[])[1], s9=(p.match(/9"\s*\$(\d+(?:\.\d+)?)/)||[])[1];
+          var n=count(q), size=/9"/.test(q)?s9:s6; return size?{amount:n*parseFloat(size),plus:plus}:null;
+        }
+        if(/\d+\s*for\s*\$/.test(p)){ // 6 for $24 · 12 for $45
+          var tiers={},re=/(\d+)\s*for\s*\$(\d+(?:\.\d+)?)/g;
+          while((m=re.exec(p))) tiers[m[1]]=parseFloat(m[2]);
+          var want=count(q); if(tiers[want]) return {amount:tiers[want],plus:plus};
+          var big=Math.max.apply(null,Object.keys(tiers).map(Number));
+          if(big&&want%big===0) return {amount:tiers[big]*want/big,plus:plus};
+          return null;
+        }
+        m=p.match(/\$(\d+(?:\.\d+)?)/); if(!m) return null;
+        return {amount:count(q)*parseFloat(m[1]),plus:plus}; // per dozen, per box, or each
+      }
+      function update(){
+        var lines=[],total=0,ask=[],plus=false;
+        form.querySelectorAll('.basket-row[data-item]').forEach(function(row){
+          var pick=document.getElementById(row.dataset.pick);
+          var radios=row.querySelectorAll('.chips:not(.chips-flav) input[type=radio]');
+          if(pick&&!pick.checked){ // unticked: clear its choices so they are not emailed
+            row.querySelectorAll('input').forEach(function(i){i.checked=false}); return;
+          }
+          var sel=Array.prototype.filter.call(radios,function(r){return r.checked})[0];
+          if(!sel) return;
+          var name=row.dataset.item, pr=price(row.dataset.price,sel.value);
+          var flav=row.querySelector('.chips-flav input:checked');
+          var label=name+' ('+sel.value+(flav?', '+flav.value:'')+')';
+          if(pr){ total+=pr.amount; plus=plus||pr.plus; lines.push([label,money(pr.amount)+(pr.plus?'+':'')]); }
+          else { ask.push(name); lines.push([label,'Price to confirm']); }
+        });
+        var ul=box.querySelector('.ot-lines'); ul.innerHTML='';
+        lines.forEach(function(l){var li=document.createElement('li');var a=document.createElement('span');a.textContent=l[0];var b=document.createElement('span');b.textContent=l[1];li.appendChild(a);li.appendChild(b);ul.appendChild(li)});
+        box.hidden=!lines.length;
+        var t=money(total)+(plus?'+':'');
+        box.querySelector('.ot-amt').textContent=t;
+        var notes=[];
+        if(ask.length) notes.push('Price to be confirmed by text for: '+ask.join(', ')+'.');
+        if(plus) notes.push('"4+" is counted as 4. I\'ll confirm the final amount.');
+        var promo=form.querySelector('[name="Promo code"]'); if(promo&&promo.value.trim()) notes.push('Promo code applied when I confirm your order.');
+        box.querySelector('.ot-note').textContent=notes.join(' ');
+        form.querySelector('[name="Estimated total"]').value=lines.length?(t+(ask.length?' + items to price ('+ask.join(', ')+')':'')):'';
+        form.querySelector('[name="Price breakdown"]').value=lines.map(function(l){return l[0]+': '+l[1]}).join('\n');
+      }
+      form.addEventListener('change',update); form.addEventListener('input',update); update();
+    })();
+    </script>
