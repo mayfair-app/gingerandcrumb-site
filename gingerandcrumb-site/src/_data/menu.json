@@ -1,6 +1,43 @@
 {
   "groups": [
     {
+      "title": "Holiday cookie specials",
+      "items": [
+        {
+          "name": "Drop-style sugar cookies",
+          "description": "Soft, buttery sugar cookies, dressed up for the holidays.",
+          "price": "Ask for pricing",
+          "icon": "cookie",
+          "photo": "",
+          "available": true
+        },
+        {
+          "name": "Soft gingerbread",
+          "description": "Molasses, fresh ginger and lemon icing. Our namesake cookie.",
+          "price": "$26 / dozen",
+          "icon": "ginger",
+          "photo": "",
+          "available": true
+        },
+        {
+          "name": "Iced oatmeal cookies",
+          "description": "Chewy oatmeal cookies finished with a sweet icing.",
+          "price": "Ask for pricing",
+          "icon": "cookie",
+          "photo": "",
+          "available": true
+        },
+        {
+          "name": "Gingerbread crinkle cookies",
+          "description": "Our crinkle cookie in warm gingerbread spice, rolled in icing sugar.",
+          "price": "$15 / dozen",
+          "icon": "ginger",
+          "photo": "",
+          "available": true
+        }
+      ]
+    },
+    {
       "title": "Cookies",
       "items": [
         {
@@ -12,27 +49,11 @@
           "available": true
         },
         {
-          "name": "Soft gingerbread",
-          "description": "Our namesake. Molasses, fresh ginger, lemon icing.",
-          "price": "$26 / dozen",
-          "icon": "ginger",
-          "photo": "",
-          "available": true
-        },
-        {
           "name": "Chocolate crinkle cookies",
           "description": "Fudgy chocolate cookies rolled in icing sugar so they crackle as they bake.",
           "price": "$15 / dozen",
           "icon": "cookie",
           "photo": "/images/menu/crinkle.jpg",
-          "available": true
-        },
-        {
-          "name": "Seasonal crinkle cookies",
-          "description": "Our crinkle cookie in a rotating seasonal flavour. Ask what's on now.",
-          "price": "$15 / dozen",
-          "icon": "cookie",
-          "photo": "",
           "available": true
         },
         {
@@ -49,14 +70,6 @@
           "price": "$22 / dozen",
           "icon": "cookie",
           "photo": "/images/menu/biscoff.jpg",
-          "available": true
-        },
-        {
-          "name": "Seasonal cookies",
-          "description": "A rotating cookie for the season. Ask what's on now.",
-          "price": "Ask for pricing",
-          "icon": "cookie",
-          "photo": "",
           "available": true
         }
       ]
@@ -120,7 +133,7 @@
           "available": true
         },
         {
-          "name": "Ricottia cookies",
+          "name": "Ricotta cookies",
           "description": "Pillowy, cake-like ricotta cookies with a sweet glaze and sprinkles.",
           "price": "Ask for pricing",
           "icon": "cookie",

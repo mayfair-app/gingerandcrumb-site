@@ -60,7 +60,7 @@
               </div>
               <div class="box-picks">
                 <p class="box-picks-h">Pick up to 4 cookies for your box <span class="hint">(12 cookies, split evenly: 4 flavours = 3 of each, 3 = 4 of each, 2 = 6 of each, 1 = all 12)</span></p>
-                {% for g in menu.groups %}{% if g.title == "Cookies" or g.title == "Italian cookies" %}{% for c in g.items %}{% if c.available %}<label class="chip"><input type="checkbox" name="In the box: {{ c.name }}" value="Yes"><span>{{ c.name }}</span></label>{% endif %}{% endfor %}{% endif %}{% endfor %}
+                {% for g in menu.groups %}{% if g.title == "Holiday cookie specials" or g.title == "Cookies" or g.title == "Italian cookies" %}{% for c in g.items %}{% if c.available %}<label class="chip"><input type="checkbox" name="In the box: {{ c.name }}" value="Yes"><span>{{ c.name }}</span></label>{% endif %}{% endfor %}{% endif %}{% endfor %}
               </div>
               <p class="need-qty">Choose how many boxes</p>
             </div>
