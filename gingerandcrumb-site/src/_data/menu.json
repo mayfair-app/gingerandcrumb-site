@@ -5,10 +5,10 @@
       "items": [
         {
           "name": "Drop-style sugar cookies",
-          "description": "Soft, buttery sugar cookies, dressed up for the holidays.",
+          "description": "Soft, buttery sugar cookies loaded with red, green and white sprinkles.",
           "price": "Ask for pricing",
           "icon": "cookie",
-          "photo": "",
+          "photo": "/images/menu/sugar-cookies.jpg",
           "available": true
         },
         {
@@ -32,7 +32,7 @@
           "description": "Our crinkle cookie in warm gingerbread spice, rolled in icing sugar.",
           "price": "$15 / dozen",
           "icon": "ginger",
-          "photo": "",
+          "photo": "/images/menu/gingerbread-crinkle.jpg",
           "available": true
         }
       ]
