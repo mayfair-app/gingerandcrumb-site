@@ -6,7 +6,7 @@
         {
           "name": "Drop-style sugar cookies",
           "description": "Soft, buttery sugar cookies loaded with red, green and white sprinkles.",
-          "price": "Ask for pricing",
+          "price": "$16 / dozen",
           "icon": "cookie",
           "photo": "/images/menu/sugar-cookies.jpg",
           "available": true
@@ -22,7 +22,7 @@
         {
           "name": "Iced oatmeal cookies",
           "description": "Chewy oatmeal cookies finished with a sweet icing.",
-          "price": "Ask for pricing",
+          "price": "$16 / dozen",
           "icon": "cookie",
           "photo": "",
           "available": true
@@ -95,7 +95,7 @@
           "description": "Tender pastry cups filled with jam, chocolate or ricotta, dusted with icing sugar.",
           "price": "$30 / dozen",
           "icon": "pie",
-          "photo": "",
+          "photo": "/images/menu/bocconotti.jpg",
           "available": true,
           "options": [
             "Jam",
@@ -143,7 +143,7 @@
         {
           "name": "Occhi di Bue",
           "description": "Buttery shortbread sandwich cookies with a heart window, filled and dusted with icing sugar.",
-          "price": "Ask for pricing",
+          "price": "$22 / dozen",
           "icon": "cookie",
           "photo": "/images/menu/occhi-di-bue.jpg",
           "available": true
@@ -176,7 +176,7 @@
         {
           "name": "Biscoff cheesecake",
           "description": "Creamy cheesecake topped with a Biscoff drizzle and crushed Biscoff cookies.",
-          "price": "Ask for pricing",
+          "price": "$75",
           "icon": "cake",
           "photo": "/images/menu/biscoff-cheesecake.jpg",
           "available": true
@@ -191,8 +191,8 @@
         },
         {
           "name": "Mini cheesecakes",
-          "description": "Sold by the dozen. Choose original, Oreo, Mini Egg or Biscoff.",
-          "price": "Ask for pricing",
+          "description": "Sold in sets of 4. Choose original, Oreo, Mini Egg or Biscoff.",
+          "price": "4 for $25",
           "icon": "cake",
           "photo": "/images/menu/mini-cheesecakes.jpg",
           "available": true,
