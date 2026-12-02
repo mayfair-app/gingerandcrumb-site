@@ -32,7 +32,8 @@
             <p class="basket-empty">Tick a treat above and it will appear here so you can choose how many.</p>
             {% set picked = [] %}
             {% for g in menu.groups %}{% for it in g.items %}{% if it.available %}{% set picked = (picked.push(it.name), picked) %}{% set p = it.price %}
-            {% if 'dozen' in p or 'Ask' in p %}{% set qs = ["1 dozen","2 dozen","3 dozen","4+ dozen"] %}
+            {% if g.title == "Cheesecakes" and 'Mini' not in it.name %}{% set qs = ['1 × 6"','1 × 9"','2 × 6"','2 × 9"'] %}
+            {% elif 'dozen' in p or 'Ask' in p %}{% set qs = ["1 dozen","2 dozen","3 dozen","4+ dozen"] %}
             {% elif '6"' in p %}{% set qs = ['1 × 6"','1 × 9"','2 × 6"','2 × 9"'] %}
             {% elif '6 for' in p %}{% set qs = ["6","12","24"] %}
             {% else %}{% set qs = ["1","2","3","4+"] %}{% endif %}

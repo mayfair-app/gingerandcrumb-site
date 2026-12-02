@@ -503,8 +503,8 @@ footer .cols{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-
 </section>
 <div class="marquee" aria-label="What's baking">
   <div class="marquee-track">
-    <ul><li>Drop-style sugar cookies</li><li>Soft gingerbread</li><li>Iced oatmeal cookies</li><li>Gingerbread crinkle cookies</li><li>Classic chocolate chip</li><li>Chocolate crinkle cookies</li><li>Mini Egg cookies</li><li>Biscoff cookies</li><li>Biscotti</li><li>Bocconotti</li><li>Amaretti</li><li>Pizzelle</li><li>Anginetti</li><li>Ricotta cookies</li><li>Occhi di Bue</li><li>Classic cheesecake</li><li>Italian ricotta cheesecake</li><li>Seasonal cheesecake</li><li>Mini cheesecakes</li><li>Cupcakes</li><li>Ginger molasses loaf</li><li>Brown butter banana bread</li><li>Fudgy brownies</li></ul>
-    <ul aria-hidden="true"><li>Drop-style sugar cookies</li><li>Soft gingerbread</li><li>Iced oatmeal cookies</li><li>Gingerbread crinkle cookies</li><li>Classic chocolate chip</li><li>Chocolate crinkle cookies</li><li>Mini Egg cookies</li><li>Biscoff cookies</li><li>Biscotti</li><li>Bocconotti</li><li>Amaretti</li><li>Pizzelle</li><li>Anginetti</li><li>Ricotta cookies</li><li>Occhi di Bue</li><li>Classic cheesecake</li><li>Italian ricotta cheesecake</li><li>Seasonal cheesecake</li><li>Mini cheesecakes</li><li>Cupcakes</li><li>Ginger molasses loaf</li><li>Brown butter banana bread</li><li>Fudgy brownies</li></ul>
+    <ul><li>Drop-style sugar cookies</li><li>Soft gingerbread</li><li>Iced oatmeal cookies</li><li>Gingerbread crinkle cookies</li><li>Classic chocolate chip</li><li>Chocolate crinkle cookies</li><li>Mini Egg cookies</li><li>Biscoff cookies</li><li>Biscotti</li><li>Bocconotti</li><li>Amaretti</li><li>Pizzelle</li><li>Anginetti</li><li>Ricotta cookies</li><li>Occhi di Bue</li><li>Classic cheesecake</li><li>Italian ricotta cheesecake</li><li>Biscoff cheesecake</li><li>Seasonal cheesecake</li><li>Mini cheesecakes</li><li>Cupcakes</li><li>Ginger molasses loaf</li><li>Brown butter banana bread</li><li>Fudgy brownies</li></ul>
+    <ul aria-hidden="true"><li>Drop-style sugar cookies</li><li>Soft gingerbread</li><li>Iced oatmeal cookies</li><li>Gingerbread crinkle cookies</li><li>Classic chocolate chip</li><li>Chocolate crinkle cookies</li><li>Mini Egg cookies</li><li>Biscoff cookies</li><li>Biscotti</li><li>Bocconotti</li><li>Amaretti</li><li>Pizzelle</li><li>Anginetti</li><li>Ricotta cookies</li><li>Occhi di Bue</li><li>Classic cheesecake</li><li>Italian ricotta cheesecake</li><li>Biscoff cheesecake</li><li>Seasonal cheesecake</li><li>Mini cheesecakes</li><li>Cupcakes</li><li>Ginger molasses loaf</li><li>Brown butter banana bread</li><li>Fudgy brownies</li></ul>
   </div>
 </div>
 
@@ -644,6 +644,11 @@ footer .cols{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-
         <div class="dish">
           <span class="ic gingham"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="44" width="64" height="34" rx="6" fill="#fff4e8"/><rect x="18" y="56" width="64" height="6" fill="#e58fb0"/><rect x="26" y="30" width="48" height="18" rx="5" fill="#fff4e8"/><path d="M26 38 q6 6 12 0 t12 0 t12 0 t12 0" stroke="#e58fb0" stroke-width="4" fill="none"/><rect x="48" y="16" width="4" height="14" rx="2" fill="#ffd56a"/><circle cx="50" cy="13" r="4" fill="#ff9a3c"/></svg></span>
           <div><h4>Italian ricotta cheesecake</h4><span class="price">6&quot; $45 · 9&quot; $70</span><p>Light and fluffy, made with ricotta, a hint of lemon and vanilla.</p></div>
+        </div>
+        
+        <div class="dish">
+          <span class="ic gingham"><img src="/images/menu/biscoff-cheesecake.jpg" alt="Biscoff cheesecake" loading="lazy"></span>
+          <div><h4>Biscoff cheesecake</h4><span class="price">Ask for pricing</span><p>Creamy cheesecake topped with a Biscoff drizzle and crushed Biscoff cookies.</p></div>
         </div>
         
         <div class="dish">
@@ -940,6 +945,8 @@ footer .cols{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-
               
                 <label class="pick-item"><input type="checkbox" id="pk-italian-ricotta-cheesecake"><span>Italian ricotta cheesecake</span></label>
               
+                <label class="pick-item"><input type="checkbox" id="pk-biscoff-cheesecake"><span>Biscoff cheesecake</span></label>
+              
                 <label class="pick-item"><input type="checkbox" id="pk-seasonal-cheesecake"><span>Seasonal cheesecake</span></label>
               
                 <label class="pick-item"><input type="checkbox" id="pk-mini-cheesecakes"><span>Mini cheesecakes</span></label>
@@ -1211,6 +1218,18 @@ footer .cols{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-
             
             
             
+            <div class="basket-row br-biscoff-cheesecake" data-item="Biscoff cheesecake" data-pick="pk-biscoff-cheesecake" data-price="Ask for pricing">
+              <p class="basket-name">Biscoff cheesecake</p>
+              <div class="chips" role="radiogroup" aria-label="Biscoff cheesecake quantity">
+                <label class="chip"><input type="radio" name="Biscoff cheesecake" value="1 × 6&quot;"><span>1 × 6&quot;</span></label><label class="chip"><input type="radio" name="Biscoff cheesecake" value="1 × 9&quot;"><span>1 × 9&quot;</span></label><label class="chip"><input type="radio" name="Biscoff cheesecake" value="2 × 6&quot;"><span>2 × 6&quot;</span></label><label class="chip"><input type="radio" name="Biscoff cheesecake" value="2 × 9&quot;"><span>2 × 9&quot;</span></label>
+              </div>
+              
+              <p class="need-qty">Choose how many</p>
+            </div>
+            
+            
+            
+            
             <div class="basket-row br-seasonal-cheesecake" data-item="Seasonal cheesecake" data-pick="pk-seasonal-cheesecake" data-price="6&quot; $50 · 9&quot; $75">
               <p class="basket-name">Seasonal cheesecake</p>
               <div class="chips" role="radiogroup" aria-label="Seasonal cheesecake quantity">
@@ -1318,6 +1337,7 @@ footer .cols{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-
               form:has(#pk-occhi-di-bue:checked) .br-occhi-di-bue{display:grid}
               form:has(#pk-classic-cheesecake:checked) .br-classic-cheesecake{display:grid}
               form:has(#pk-italian-ricotta-cheesecake:checked) .br-italian-ricotta-cheesecake{display:grid}
+              form:has(#pk-biscoff-cheesecake:checked) .br-biscoff-cheesecake{display:grid}
               form:has(#pk-seasonal-cheesecake:checked) .br-seasonal-cheesecake{display:grid}
               form:has(#pk-mini-cheesecakes:checked) .br-mini-cheesecakes{display:grid}
               form:has(#pk-cupcakes:checked) .br-cupcakes{display:grid}
