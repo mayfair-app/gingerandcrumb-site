@@ -224,7 +224,7 @@
         {
           "name": "Ginger molasses loaf",
           "description": "Warm spice, crackly top, the perfect slice with tea.",
-          "price": "$16",
+          "price": "$11",
           "icon": "loaf",
           "photo": "",
           "available": true
@@ -232,7 +232,7 @@
         {
           "name": "Brown butter banana bread",
           "description": "Very ripe bananas, toasted walnuts optional.",
-          "price": "$15",
+          "price": "$11",
           "icon": "loaf",
           "photo": "",
           "available": true
@@ -240,7 +240,7 @@
         {
           "name": "Fudgy brownies",
           "description": "Dark chocolate, ganache drizzle.",
-          "price": "6 for $24 · 12 for $45",
+          "price": "6 for $15",
           "icon": "bar",
           "photo": "",
           "available": true
