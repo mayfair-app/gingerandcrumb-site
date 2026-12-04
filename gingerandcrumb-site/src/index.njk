@@ -12,10 +12,11 @@ permalink: /index.html
 <link rel="icon" type="image/png" href="{{ s.favicon or 'images/favicon.png' }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Gloock&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 {% include "styles.njk" %}
 {% include "motion.njk" %}
+{% include "bold.njk" %}
 </style>
 </head>
 <body>
@@ -30,6 +31,7 @@ permalink: /index.html
       {% if giveaway.promote %}<li><a class="nav-gw" href="/giveaway/">Giveaway</a></li>{% endif %}
       <li><a href="#menu">Menu</a></li>
       {% if testimonials.show %}<li><a href="#reviews">Reviews</a></li>{% endif %}
+      <li><a href="#trays">Cookie trays</a></li>
       <li><a href="#request">Events</a></li>
       {% if availability.show %}<li><a href="#availability">Availability</a></li>{% endif %}
       {% if holiday.show %}<li><a href="#special">{{ holiday.title | replace("The ", "") }}</a></li>{% endif %}
@@ -48,25 +50,27 @@ permalink: /index.html
 </a>
 {% endif %}
 
-<header class="hero2 gingham" id="top">
-  <div class="hero2-in">
-    <div class="hero2-text">
-      <div class="paper scallop label">
-      <div class="label-art">{% if s.logo %}<img src="{{ s.logo }}" alt="{{ s.business_name }} logo">{% elif s.hero_photo %}<img src="{{ s.hero_photo }}" alt="Fresh bakes from {{ s.business_name }}">{% else %}<svg viewBox="0 0 100 100" aria-hidden="true">{{ icons.cake | safe }}</svg>{% endif %}</div>
-      <span class="tag">Home bakery · {{ loc }}</span>
-      <h1>{{ s.hero_headline }} <em>{{ s.hero_highlight }}</em></h1>
+<header class="hero3" id="top">
+  <div class="hero3-media"><img src="/images/photos/spread.jpg" alt="Fresh chocolate crinkle cookies and Mini Egg cookies cooling on racks" width="1200" height="1600" fetchpriority="high"></div>
+  <div class="hero3-in">
+    <span class="hero3-tag">Home bakery · {{ loc }}</span>
+    <h1><span class="w">{{ s.hero_headline }}</span> <span class="w hl">{{ s.hero_highlight }}</span></h1>
+    {% if availability.show and nextWeek %}<p class="hero3-booking"><span aria-hidden="true">♥</span> Now booking {{ nextWeek.label }}{% if nextWeek.spots_left <= (nextWeek.spots_total / 2) %} · only {{ nextWeek.spots_left }} left{% endif %}</p>{% endif %}
+  </div>
+  <a class="order-dot" href="#order"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="odRing" d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0"/></defs><text font-family="Nunito,sans-serif" font-weight="900" font-size="15" letter-spacing="2.6" fill="#5b3520"><textPath href="#odRing">BAKED TO ORDER ♥ MADE FROM SCRATCH ♥</textPath></text></svg><span>Order<br>now</span></a>
+</header>
+
+<section class="statement" aria-label="Welcome">
+  <div class="wrap statement-in">
+    <h2 class="rise"><span>Made</span> <span>from</span> <span>scratch,</span> <span>one</span> <span>batch</span> <span>at</span> <span>a</span> <span>time.</span></h2>
+    <div class="statement-side">
       <p>{{ s.hero_intro }}</p>
       <div class="ctas"><a class="btn" href="#order">Book your spot</a><a class="btn soft" href="#menu">See the menu</a></div>
-      {% if availability.show and nextWeek %}<div class="booking"><span class="heart" aria-hidden="true">♥</span>Now booking {{ nextWeek.label }}{% if nextWeek.spots_left <= (nextWeek.spots_total / 2) %} · only {{ nextWeek.spots_left }} left{% endif %}</div>{% endif %}
       <ul class="ribbon">{% for b in s.hero_badges %}<li>{{ b }}</li>{% endfor %}</ul>
-      </div>
     </div>
-    <div class="hero2-photo">
-      <div class="arch"><img src="/images/photos/spread.jpg" alt="Fresh chocolate crinkle cookies and Mini Egg cookies cooling on racks" width="1200" height="1600" fetchpriority="high"></div>
-      <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="stTop" d="M 30,100 A 70,70 0 0 1 170,100"/><path id="stBot" d="M 16,100 A 84,84 0 0 0 184,100"/></defs><circle cx="100" cy="100" r="98" fill="#c45a55"/><circle cx="100" cy="100" r="90" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="2 5"/><text font-family="Nunito,sans-serif" font-weight="900" font-size="15" letter-spacing="2.5" fill="#fff" text-anchor="middle"><textPath href="#stTop" startOffset="50%">BAKED TO ORDER</textPath></text><text font-family="Nunito,sans-serif" font-weight="900" font-size="15" letter-spacing="2.5" fill="#fff" text-anchor="middle"><textPath href="#stBot" startOffset="50%">MADE FROM SCRATCH</textPath></text><text x="17" y="105" font-size="13" fill="#fdd0cf" text-anchor="middle">♥</text><text x="183" y="105" font-size="13" fill="#fdd0cf" text-anchor="middle">♥</text><text x="100" y="114" text-anchor="middle" font-family="Gloock,serif" font-size="40" fill="#fff">G&amp;C</text></svg>
-    </div>
+    <span class="statement-doodle" aria-hidden="true"><svg viewBox="0 0 100 100">{{ icons.cookie | safe }}</svg></span>
   </div>
-</header>
+</section>
 
 {% if s.trust_items and s.trust_items.length %}
 <section class="trust" aria-label="Why Ginger &amp; Crumb" style="padding:0">
@@ -83,18 +87,22 @@ permalink: /index.html
 </div>
 
 <section class="featured" aria-label="Favourites">
+  <div class="fav-words" aria-hidden="true">
+    <div class="fw-row"><div class="fw-track">{% for i in range(0,8) %}<span>Favourites</span>{% endfor %}</div></div>
+    <div class="fw-row outline"><div class="fw-track">{% for i in range(0,8) %}<span>Favourites</span>{% endfor %}</div></div>
+  </div>
   <div class="wrap">
     <div class="feat-head"><span class="k">A little love in every batch</span><h2>Our favourites</h2></div>
     <div class="feat-grid">
       <a class="feat" href="#special"><span class="feat-img"><img src="/images/photos/crinkle-top.jpg" alt="Chocolate crinkle cookies dusted with icing sugar" loading="lazy"></span><span class="feat-body"><span class="feat-tag">Holiday</span><b>{{ holiday.title if holiday.show else "Holiday Cookie Box" }}</b><span>Gift-ready, tied with a ribbon</span><span class="feat-cta">Reserve yours →</span></span></a>
-      <a class="feat" href="#menu"><span class="feat-img"><img src="/images/photos/occhi-card.jpg" alt="Occhi di bue sandwich cookies with heart windows on a floral platter" loading="lazy" width="1000" height="1250"></span><span class="feat-body"><span class="feat-tag">Italian</span><b>Italian cookie trays</b><span>Occhi di bue, anginetti, biscotti and more</span><span class="feat-cta">See the menu →</span></span></a>
+      <a class="feat" href="#trays"><span class="feat-img"><img src="/images/photos/occhi-card.jpg" alt="Occhi di bue sandwich cookies with heart windows on a floral platter" loading="lazy" width="1000" height="1250"></span><span class="feat-body"><span class="feat-tag">Italian</span><b>Italian cookie trays</b><span>Mixed trays for weddings, baptisms and showers</span><span class="feat-cta">Plan a tray →</span></span></a>
       <a class="feat" href="#menu"><span class="feat-img"><img src="/images/photos/seasonal-cheesecake-card.jpg" alt="Seasonal cheesecake with chocolate swirl, whipped cream and Mini Eggs" loading="lazy" width="1000" height="1250"></span><span class="feat-body"><span class="feat-tag">Celebrations</span><b>Cheesecakes</b><span>Classic, mini, ricotta or seasonal</span><span class="feat-cta">See the menu →</span></span></a>
     </div>
   </div>
 </section>
 
 <section class="strip" aria-label="Fresh from the kitchen">
-  <h2 class="strip-title">The best things in life are <em>sweet</em></h2>
+  <h2 class="strip-title rise"><span>Fresh</span> <span>from</span> <span>Julianna's</span> <span>kitchen</span></h2>
   <div class="strip-row">
     <div class="strip-track">
       {%- set stripA = ["choc-chip","anginetti","crinkle-close","biscoff-cookies","occhi-di-bue","mini-egg-few","pizzelle","cheesecake-close"] -%}
@@ -120,9 +128,12 @@ permalink: /index.html
 <section id="menu">
   <div class="wrap"><div class="paper scallop sheet">
     <div class="title"><span class="k">Fresh from the oven</span><h2>The Menu</h2><p>{{ s.menu_intro }}</p></div>
-    <div class="menu-cols">
+    <div class="menu-tabs">
+      {% for g in menu.groups %}<input type="radio" name="menu-tab" id="mt-{{ loop.index }}" class="mt-in"{% if loop.first %} checked{% endif %}>{% endfor %}
+      <div class="mt-bar" role="group" aria-label="Menu sections">{% for g in menu.groups %}<label for="mt-{{ loop.index }}">{{ g.title }}</label>{% endfor %}</div>
+      <div class="menu-cols">
       {% for g in menu.groups %}
-      <div class="menu-col">
+      <div class="menu-col mc-{{ loop.index }}">
         <h3>{{ g.title }}</h3>
         {% for it in g.items %}
         <div class="dish{% if not it.available %} off{% endif %}">
@@ -132,6 +143,8 @@ permalink: /index.html
         {% endfor %}
       </div>
       {% endfor %}
+      </div>
+      <style>@supports selector(:has(*)){ {% for g in menu.groups %}.menu-tabs:has(#mt-{{ loop.index }}:checked) .mc-{{ loop.index }}{display:grid} .menu-tabs:has(#mt-{{ loop.index }}:checked) label[for="mt-{{ loop.index }}"]{background:var(--ink);color:#fff;border-color:var(--ink)} .menu-tabs:has(#mt-{{ loop.index }}:focus-visible) label[for="mt-{{ loop.index }}"]{outline:3px solid var(--coral);outline-offset:3px} {% endfor %} }</style>
     </div>
     <p class="note">{{ s.menu_note }}</p>
   </div></div>
@@ -175,8 +188,48 @@ permalink: /index.html
     <span class="k">Showers · baptisms · weddings · birthdays</span>
     <h2>Celebrate with something <em>sweet</em></h2>
     <p>Dessert tables, cookie trays and custom treats, made from scratch for your big day.</p>
-    <a class="btn" href="#request">Plan your celebration</a>
+    <a class="btn" href="#trays">Plan your cookie tray</a>
   </div>
+</section>
+
+<section id="trays">
+  <div class="wrap"><div class="paper scallop sheet">
+    <div class="title"><span class="k">Weddings · Baptisms · Showers</span><h2>Event cookie trays</h2><p>Mixed trays for the big days. Tell me how many guests you're expecting and how many kinds of cookies you'd like, and I'll put together a tray and a quote for you.</p></div>
+    <div class="trays-grid">
+      <div class="trays-side">
+        <div class="trays-photo"><img src="/images/photos/pizzelle.jpg" alt="Pizzelle dipped in white and pink chocolate with sprinkles, arranged on a tray" loading="lazy" width="1200" height="1600"></div>
+        <h3>How it works</h3>
+        <ol class="trays-steps">
+          <li><b>Tell me about your event:</b> the date, how many guests and how many kinds of cookies you'd like.</li>
+          <li><b>Pick your favourites,</b> or leave it to me to choose a mix that looks and tastes great together.</li>
+          <li><b>I'll reply within 48 hours</b> with a tray plan and a quote.</li>
+        </ol>
+        <p class="trays-tip">Planning tip: most hosts plan 2 to 3 cookies per guest, a bit more if cookies are the main dessert. Please send tray requests at least {{ s.lead_time_custom }} before your event.</p>
+      </div>
+      <form class="request-form trays-form" action="https://formspree.io/f/{{ s.formspree_id }}" method="POST">
+        <input type="hidden" name="_subject" value="New cookie tray request: {{ s.business_name }}">
+        <div class="field"><label for="t-name">Full name</label><input id="t-name" name="Name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="t-phone">Phone number</label><input id="t-phone" name="Phone" type="tel" autocomplete="tel" required></div>
+        <div class="field full"><label for="t-email">Email</label><input id="t-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field full"><span class="label-t" id="t-event-l">What's the occasion?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="t-event-l">{% for o in ["Wedding","Baptism","First Communion","Bridal shower","Baby shower","Birthday","Holiday party","Other"] %}<label class="chip"><input type="radio" name="Event" value="{{ o }}"{% if loop.first %} required{% endif %}><span>{{ o }}</span></label>{% endfor %}</div>
+        </div>
+        <div class="field"><label for="t-date">Event date</label><input id="t-date" name="Event date" type="date" required></div>
+        <div class="field"><label for="t-guests">Number of guests</label><input id="t-guests" name="Guests" type="number" min="10" step="1" inputmode="numeric" placeholder="e.g. 80" required></div>
+        <div class="field full"><span class="label-t" id="t-kinds-l">How many kinds of cookies?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="t-kinds-l">{% for o in ["3","4","5","6","7","8 or more"] %}<label class="chip"><input type="radio" name="Kinds of cookies" value="{{ o }}"{% if loop.first %} required{% endif %}><span>{{ o }}</span></label>{% endfor %}</div>
+        </div>
+        <div class="field full"><span class="label-t" id="t-picks-l">Any favourites to include? <span class="hint">(optional, tick as many as you like)</span></span>
+          <div class="chips" role="group" aria-labelledby="t-picks-l">
+            {% for g in menu.groups %}{% if g.title == "Cookies" or g.title == "Italian cookies" %}{% for c in g.items %}{% if c.available %}<label class="chip"><input type="checkbox" name="Include: {{ c.name }}" value="Yes"><span>{{ c.name }}</span></label>{% endif %}{% endfor %}{% endif %}{% endfor %}
+            <label class="chip"><input type="checkbox" name="Include: Baker's choice" value="Yes, you pick the mix"><span>Baker's choice</span></label>
+          </div>
+        </div>
+        <div class="field full"><label for="t-notes">Anything else? <span class="hint">(colours or theme, allergies, budget, favour boxes)</span></label><textarea id="t-notes" name="Tray notes"></textarea></div>
+        <div class="submit-row"><button class="btn" type="submit">Request my tray quote</button><p>I'll reply within 48 hours{% if s.email %}, or email <a href="mailto:{{ s.email }}">{{ s.email }}</a>{% endif %}.</p></div>
+      </form>
+    </div>
+  </div></div>
 </section>
 
 <section id="request">
