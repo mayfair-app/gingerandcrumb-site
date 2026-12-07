@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invoice maker · Ginger & Crumb</title>
+<link rel="icon" href="/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, tidy, quick to use on a phone at the counter
+   IDEA a bakery order pad: one calm column, live invoice total big at the top
+   COLOUR cream ground, ink brown text, coral accents (brand)
+   TYPE Gloock titles, Nunito everything else
+   LAYOUT form column + sticky total card on wide screens, stacked on phones */
+:root{--ink:#5b3520;--coral:#c45a55;--rose:#e79c98;--stripe:#fdd0cf;--soft:#fff0ef;--cream:#fff8f4;--line:#f0d4d0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif}
+h1,h2{font-family:'Gloock',Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+h1{font-size:clamp(28px,5vw,40px)}h2{font-size:22px;margin-bottom:10px}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}.top img{width:58px;height:58px}
+.top p{margin:2px 0 0;color:#8a6a5a;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px 'Nunito',sans-serif;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--rose);outline-offset:1px}
+textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.row2,.row3{grid-template-columns:minmax(0,1fr)}}
+.f{margin-bottom:12px}
+button{font:800 15px 'Nunito',sans-serif;border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer}
+.pri{background:var(--coral);color:#fff}.sec{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}.lnk{background:none;color:var(--coral);padding:6px 8px;min-height:36px}
+.items{display:flex;flex-direction:column;gap:10px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 70px 100px 90px 36px;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px}
+.it .amt{text-align:right;font-weight:800;white-space:nowrap}
+.it button{background:none;color:#a07a6a;font-size:20px;padding:0;min-height:36px}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}.it .d{grid-column:1/-1}.it .amt{grid-column:1/3;text-align:left}}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.add select{flex:1 1 220px;width:auto}
+.tot p{display:flex;justify-content:space-between;margin:6px 0}.tot .big{font-family:'Gloock',serif;font-size:34px;color:var(--coral);border-top:2px dashed var(--stripe);padding-top:10px;margin-top:10px}
+.tot .big span:first-child{font-size:20px;color:var(--ink);align-self:center}
+.side{position:sticky;top:12px}@media(max-width:860px){.side{position:static}}
+.acts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.msg{font-size:14px;color:#2e7d32;min-height:20px;margin:6px 0 0}
+.hint{font-size:13px;color:#8a6a5a;margin:4px 0 0}
+.saved li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.saved ul{list-style:none;margin:0;padding:0}.saved .paid{background:#e3f2e1;color:#2e7d32;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
+.saved .due{background:var(--stripe);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="/images/logo-gc.png" alt="Ginger & Crumb"><div><h1>Invoice maker</h1><p>Fill it in, then tap <b>Download PDF</b>. Invoices are saved on this device.</p></div></div>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Invoice</h2>
+        <div class="row3">
+          <div class="f"><label for="num">Invoice #</label><input id="num"></div>
+          <div class="f"><label for="date">Date</label><input id="date" type="date"></div>
+          <div class="f"><label for="due">Due</label><input id="due" placeholder="On pickup"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Bill to</h2>
+        <div class="f"><label for="cname">Customer name</label><input id="cname" autocomplete="off"></div>
+        <div class="row2">
+          <div class="f"><label for="cemail">Email</label><input id="cemail" type="email" autocomplete="off"></div>
+          <div class="f"><label for="cphone">Phone</label><input id="cphone" type="tel" autocomplete="off"></div>
+        </div>
+        <div class="row2">
+          <div class="f"><label for="pickup">Pickup / delivery date</label><input id="pickup" placeholder="e.g. Sat Dec 19, 2 pm"></div>
+          <div class="f"><label for="event">Event or occasion</label><input id="event" placeholder="Optional"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Items</h2>
+        <div class="items" id="items"></div>
+        <div class="add">
+          <select id="pick" aria-label="Add from menu"><option value="">Add from the menu…</option></select>
+          <button class="sec" id="addBlank" type="button">+ Custom item</button>
+        </div>
+        <p class="hint">Menu prices fill in automatically. You can change any price.</p>
+      </div>
+      <div class="card">
+        <h2>Adjustments</h2>
+        <div class="row3">
+          <div class="f"><label for="disc">Discount ($)</label><input id="disc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="f"><label for="tax">Tax (%)</label><input id="tax" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+          <div class="f"><label for="dep">Deposit paid ($)</label><input id="dep" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="f"><label for="notes">Notes for the customer</label><textarea id="notes" placeholder="e.g. Thank you for your order! Keep cookies in an airtight container."></textarea></div>
+        <div class="f"><label for="pay">How to pay</label><textarea id="pay"></textarea><p class="hint">Saved for next time. Check the e-Transfer email is right.</p></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="card tot" aria-live="polite">
+        <h2>Total</h2>
+        <p><span>Subtotal</span><b id="tSub">$0.00</b></p>
+        <p id="rDisc"><span>Discount</span><b id="tDisc">−$0.00</b></p>
+        <p id="rTax"><span>Tax</span><b id="tTax">$0.00</b></p>
+        <p id="rDep"><span>Deposit paid</span><b id="tDep">−$0.00</b></p>
+        <p class="big"><span>Balance due</span><span id="tDue">$0.00</span></p>
+        <div class="acts">
+          <button class="pri" id="pdf" type="button">Download PDF</button>
+          <button class="sec" id="save" type="button">Save invoice</button>
+          <button class="sec" id="new" type="button">New invoice</button>
+        </div>
+        <p class="msg" id="msg"></p>
+      </div>
+      <div class="card saved"><h2>Saved invoices</h2><ul id="saved"></ul></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const MENU = {"groups":[{"title":"Holiday cookie specials","items":[{"name":"Drop-style sugar cookies","description":"Soft, buttery sugar cookies loaded with red, green and white sprinkles.","price":"$16 / dozen","icon":"cookie","photo":"/images/menu/sugar-cookies.jpg","available":true},{"name":"Soft gingerbread","description":"Molasses, fresh ginger and lemon icing. Our namesake cookie.","price":"$26 / dozen","icon":"ginger","photo":"","available":true},{"name":"Iced oatmeal cookies","description":"Chewy oatmeal cookies finished with a sweet icing.","price":"$16 / dozen","icon":"cookie","photo":"","available":true},{"name":"Gingerbread crinkle cookies","description":"Our crinkle cookie in warm gingerbread spice, rolled in icing sugar.","price":"$15 / dozen","icon":"ginger","photo":"/images/menu/gingerbread-crinkle.jpg","available":true}]},{"title":"Cookies","items":[{"name":"Classic chocolate chip","description":"Brown butter, chunks of semi-sweet chocolate, flaky salt.","price":"$18 / dozen","icon":"cookie","photo":"/images/menu/choc-chip.jpg","available":true},{"name":"Chocolate crinkle cookies","description":"Fudgy chocolate cookies rolled in icing sugar so they crackle as they bake.","price":"$15 / dozen","icon":"cookie","photo":"/images/menu/crinkle.jpg","available":true},{"name":"Mini Egg cookies","description":"Soft cookies loaded with candy-coated mini eggs.","price":"$22 / dozen","icon":"cookie","photo":"/images/menu/mini-egg.jpg","available":true},{"name":"Biscoff cookies","description":"Soft cookies made with Biscoff cookie butter and crumbled Biscoff.","price":"$22 / dozen","icon":"cookie","photo":"/images/menu/biscoff.jpg","available":true}]},{"title":"Italian cookies","items":[{"name":"Biscotti","description":"Twice-baked almond biscotti, crisp and made for dunking. Plain, chocolate-dipped or anise.","price":"$18 / dozen","icon":"bar","photo":"","available":true,"options":["Plain","Chocolate-dipped","Anise"]},{"name":"Bocconotti","description":"Tender pastry cups filled with jam, chocolate or ricotta, dusted with icing sugar.","price":"$30 / dozen","icon":"pie","photo":"/images/menu/bocconotti.jpg","available":true,"options":["Jam","Chocolate","Ricotta"]},{"name":"Amaretti","description":"Soft, chewy almond cookies with a crackly sugar top.","price":"$24 / dozen","icon":"cookie","photo":"","available":true},{"name":"Pizzelle","description":"Thin, crisp waffle cookies with a hint of anise or vanilla. Plain or dipped in white or pink chocolate with sprinkles.","price":"$18 / dozen","icon":"cookie","photo":"/images/menu/pizzelle.jpg","available":true,"options":["Plain","White chocolate dipped","Pink chocolate dipped"]},{"name":"Anginetti","description":"Soft lemon knot cookies with a sweet lemon glaze and sprinkles.","price":"$20 / dozen","icon":"cookie","photo":"/images/menu/anginetti.jpg","available":true},{"name":"Ricotta cookies","description":"Pillowy, cake-like ricotta cookies with a sweet glaze and sprinkles.","price":"Ask for pricing","icon":"cookie","photo":"","available":true},{"name":"Occhi di Bue","description":"Buttery shortbread sandwich cookies with a heart window, filled and dusted with icing sugar.","price":"$22 / dozen","icon":"cookie","photo":"/images/menu/occhi-di-bue.jpg","available":true}]},{"title":"Cheesecakes","items":[{"name":"Classic cheesecake","description":"Creamy, rich and not too sweet, on a buttery graham crust. Plain or with a fruit topping.","price":"6\" $45 · 9\" $70","icon":"cake","photo":"","available":true,"options":["Plain","Fruit topping"]},{"name":"Italian ricotta cheesecake","description":"Light and fluffy, made with ricotta, a hint of lemon and vanilla.","price":"6\" $45 · 9\" $70","icon":"cake","photo":"","available":true},{"name":"Biscoff cheesecake","description":"Creamy cheesecake topped with a Biscoff drizzle and crushed Biscoff cookies.","price":"$75","icon":"cake","photo":"/images/menu/biscoff-cheesecake.jpg","available":true},{"name":"Seasonal cheesecake","description":"A rotating flavour, like pumpkin spice, chocolate or berry. Ask what's on now.","price":"6\" $50 · 9\" $75","icon":"cake","photo":"/images/menu/seasonal-cheesecake.jpg","available":true},{"name":"Mini cheesecakes","description":"Sold in sets of 4. Choose original, Oreo, Mini Egg or Biscoff.","price":"4 for $25","icon":"cake","photo":"/images/menu/mini-cheesecakes.jpg","available":true,"options":["Original","Oreo","Mini Egg","Biscoff"]}]},{"title":"Cupcakes","items":[{"name":"Cupcakes","description":"Fluffy cupcakes with swirled buttercream, decorated to your theme and colours.","price":"Ask for pricing","icon":"cupcake","photo":"/images/menu/cupcakes.jpg","available":true}]},{"title":"Loaves & bars","items":[{"name":"Ginger molasses loaf","description":"Warm spice, crackly top, the perfect slice with tea.","price":"$11","icon":"loaf","photo":"","available":true},{"name":"Brown butter banana bread","description":"Very ripe bananas, toasted walnuts optional.","price":"$11","icon":"loaf","photo":"","available":true},{"name":"Fudgy brownies","description":"Dark chocolate, ganache drizzle.","price":"6 for $15","icon":"bar","photo":"","available":true}]}]};
+const BOX = {"show":true,"kicker":"Limited holiday pre-order","title":"The Holiday Cookie Box","details":["12 cookies, pick up to 4 flavours, gift-ready with a ribbon","Order by Dec 12 · Pickup Dec 18–20 in Richmond Hill"],"price":"$25","total":30,"claimed":12,"photo":"","icon":"box","add_to_order_form":true};
+const $ = id => document.getElementById(id);
+const money = n => '$' + (Math.round(n * 100) / 100).toFixed(2);
+const store = {get(k, d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
+const today = () => {const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DEFAULT_PAY = 'Please pay by e-Transfer to orders@gingerandcrumb.ca (include your invoice number), or cash at pickup.';
+
+// Menu picker: turn "$18 / dozen", "6 for $15", "4 for $25", "$11", "$75" into a unit price
+function parsePrice(p){
+  if(!p || /ask/i.test(p)) return {price:0, unit:''};
+  let m = p.match(/(\d+)\s*for\s*\$(\d+(?:\.\d+)?)/); if(m) return {price:+m[2], unit:'set of '+m[1]};
+  m = p.match(/\$(\d+(?:\.\d+)?)\s*\/\s*(\w+)/); if(m) return {price:+m[1], unit:m[2]};
+  m = p.match(/6"\s*\$(\d+)/); if(m) return {price:+m[1], unit:'6"'};
+  m = p.match(/\$(\d+(?:\.\d+)?)/); return m ? {price:+m[1], unit:''} : {price:0, unit:''};
+}
+const options = [];
+if(BOX && BOX.title){ const b=parsePrice(BOX.price); options.push({name:BOX.title+' (dozen, up to 4 flavours)', price:b.price}); }
+(MENU.groups||[]).forEach(g => g.items.forEach(it => { if(it.available===false) return; const pp=parsePrice(it.price); options.push({group:g.title, name:it.name+(pp.unit?' ('+pp.unit+')':''), price:pp.price}); }));
+let html='', cur=null;
+options.forEach((o,i) => { if(o.group!==cur){ if(cur!==null) html+='</optgroup>'; cur=o.group; if(cur) html+='<optgroup label="'+cur.replace(/"/g,'&quot;')+'">'; } html+='<option value="'+i+'">'+o.name.replace(/</g,'&lt;')+(o.price?' · '+money(o.price):'')+'</option>'; });
+$('pick').insertAdjacentHTML('beforeend', html+(cur?'</optgroup>':''));
+
+let items = [];
+function renderItems(){
+  $('items').innerHTML = items.length ? items.map((it,i) => `<div class="it">
+    <input class="d" data-i="${i}" data-k="desc" aria-label="Item" placeholder="Item description">
+    <input data-i="${i}" data-k="qty" type="number" min="0" step="1" inputmode="numeric" aria-label="Quantity" placeholder="Qty">
+    <input data-i="${i}" data-k="price" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Unit price" placeholder="Price">
+    <span class="amt">${money((+it.qty||0)*(+it.price||0))}</span>
+    <button type="button" data-del="${i}" aria-label="Remove item">×</button></div>`).join('') : '<p class="hint">No items yet. Add one from the menu or a custom item.</p>';
+  $('items').querySelectorAll('input').forEach(el => { el.value = items[el.dataset.i][el.dataset.k] ?? ''; });
+  calc();
+}
+$('items').addEventListener('input', e => { const el=e.target; if(!el.dataset.k) return; items[el.dataset.i][el.dataset.k]=el.value; el.parentNode.querySelector('.amt').textContent=money((+items[el.dataset.i].qty||0)*(+items[el.dataset.i].price||0)); calc(); });
+$('items').addEventListener('click', e => { const d=e.target.dataset.del; if(d!==undefined){ items.splice(+d,1); renderItems(); } });
+$('pick').addEventListener('change', () => { const o=options[$('pick').value]; if(o){ items.push({desc:o.name, qty:1, price:o.price||''}); renderItems(); } $('pick').value=''; });
+$('addBlank').addEventListener('click', () => { items.push({desc:'', qty:1, price:''}); renderItems(); $('items').querySelector('.it:last-child .d').focus(); });
+
+function totals(){
+  const sub = items.reduce((s,it) => s + (+it.qty||0)*(+it.price||0), 0);
+  const disc = Math.min(+$('disc').value||0, sub);
+  const tax = (sub-disc) * (+$('tax').value||0) / 100;
+  const dep = +$('dep').value||0;
+  return {sub, disc, tax, dep, due: sub-disc+tax-dep};
+}
+function calc(){
+  const t = totals();
+  $('tSub').textContent=money(t.sub); $('tDisc').textContent='−'+money(t.disc); $('tTax').textContent=money(t.tax); $('tDep').textContent='−'+money(t.dep); $('tDue').textContent=money(t.due);
+  $('rDisc').hidden=!t.disc; $('rTax').hidden=!t.tax; $('rDep').hidden=!t.dep;
+}
+['disc','tax','dep'].forEach(id => $(id).addEventListener('input', calc));
+$('pay').addEventListener('change', () => store.set('gc_pay', $('pay').value));
+
+const FIELDS = ['num','date','due','cname','cemail','cphone','pickup','event','disc','tax','dep','notes','pay'];
+function nextNum(){ const y=new Date().getFullYear(); const n=store.get('gc_inv_counter_'+y, 0)+1; return 'GC-'+y+'-'+String(n).padStart(3,'0'); }
+function fresh(){
+  FIELDS.forEach(f => $(f).value=''); items=[]; $('num').value=nextNum(); $('date').value=today(); $('due').value='On pickup';
+  $('pay').value=store.get('gc_pay', DEFAULT_PAY); renderItems(); $('msg').textContent='';
+}
+function current(){ const o={items:JSON.parse(JSON.stringify(items))}; FIELDS.forEach(f => o[f]=$(f).value); o.total=totals().due; return o; }
+function load(o){ FIELDS.forEach(f => $(f).value=o[f]??''); items=o.items||[]; renderItems(); }
+function bumpCounter(num){ const m=String(num).match(/^GC-(\d{4})-(\d+)$/); if(m){ const k='gc_inv_counter_'+m[1]; if(+m[2] > store.get(k,0)) store.set(k, +m[2]); } }
+function save(){
+  const o=current(); if(!o.cname && !o.items.length){ $('msg').textContent='Add a customer or an item first.'; return null; }
+  const list=store.get('gc_invoices', []); const i=list.findIndex(x => x.num===o.num);
+  o.paid = i>=0 ? list[i].paid : false; o.savedAt=new Date().toISOString();
+  if(i>=0) list[i]=o; else list.unshift(o);
+  store.set('gc_invoices', list); bumpCounter(o.num); renderSaved(); $('msg').textContent='Saved ✓'; return o;
+}
+function renderSaved(){
+  const list=store.get('gc_invoices', []);
+  $('saved').innerHTML = list.length ? list.slice(0,30).map((o,i) => { const e=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); return `<li><span><b>${e(o.num)}</b> · ${e(o.cname)||'No name'} · ${money(o.total||0)} <span class="${o.paid?'paid':'due'}">${o.paid?'Paid':'Unpaid'}</span></span><span><button class="lnk" data-open="${i}" type="button">Open</button><button class="lnk" data-paid="${i}" type="button">${o.paid?'Mark unpaid':'Mark paid'}</button></span></li>`; }).join('') : '<li>No saved invoices yet.</li>';
+}
+$('saved').addEventListener('click', e => {
+  const list=store.get('gc_invoices', []);
+  if(e.target.dataset.open!==undefined){ load(list[+e.target.dataset.open]); window.scrollTo({top:0, behavior:'smooth'}); }
+  if(e.target.dataset.paid!==undefined){ const o=list[+e.target.dataset.paid]; o.paid=!o.paid; store.set('gc_invoices', list); renderSaved(); }
+});
+$('save').addEventListener('click', save);
+$('new').addEventListener('click', fresh);
+
+// PDF
+let logo=null;
+fetch('/images/logo-gc.png').then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(d=>logo=d).catch(()=>{});
+const fmtDate = s => { if(!s) return ''; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d).toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'}); };
+$('pdf').addEventListener('click', () => {
+  if(!window.jspdf){ $('msg').textContent='The PDF tool is still loading. Try again in a second.'; return; }
+  const o=save(); if(!o) return;
+  const t=totals(); const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'pt', format:'letter'});
+  const W=612, M=48, INK=[91,53,32], CORAL=[196,90,85], SOFT=[255,240,239], GREY=[138,106,90];
+  doc.setFillColor(...SOFT); doc.rect(0,0,W,118,'F');
+  if(logo) doc.addImage(logo,'PNG',M,26,66,66);
+  doc.setTextColor(...INK); doc.setFont('times','bold'); doc.setFontSize(24); doc.text('Ginger & Crumb', M+80, 54);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...GREY);
+  doc.text(['Home bakery · Richmond Hill, ON','orders@gingerandcrumb.ca · gingerandcrumb.ca'], M+80, 72);
+  doc.setTextColor(...CORAL); doc.setFont('times','bold'); doc.setFontSize(28); doc.text('INVOICE', W-M, 56, {align:'right'});
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...INK);
+  doc.text([o.num, 'Date: '+fmtDate(o.date), o.due ? 'Due: '+o.due : ''].filter(Boolean), W-M, 74, {align:'right'});
+  let y=150;
+  doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...CORAL); doc.text('BILL TO', M, y);
+  doc.setTextColor(...INK); doc.setFontSize(12); doc.text(o.cname||'', M, y+17);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10);
+  doc.text([o.cemail, o.cphone].filter(Boolean), M, y+32);
+  if(o.pickup || o.event){ doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...CORAL); doc.text('ORDER', 330, y);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...INK);
+    doc.text([o.pickup?'Pickup: '+o.pickup:'', o.event?'Occasion: '+o.event:''].filter(Boolean), 330, y+17); }
+  y=225;
+  doc.setFillColor(...CORAL); doc.roundedRect(M, y, W-2*M, 24, 4, 4, 'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+  doc.text('Item', M+10, y+16); doc.text('Qty', 380, y+16, {align:'right'}); doc.text('Price', 460, y+16, {align:'right'}); doc.text('Amount', W-M-10, y+16, {align:'right'});
+  y+=24; doc.setFont('helvetica','normal'); doc.setTextColor(...INK);
+  o.items.forEach((it,i) => {
+    const lines=doc.splitTextToSize(it.desc||'Item', 300); const h=Math.max(22, lines.length*13+9);
+    if(y+h > 690){ doc.addPage(); y=60; }
+    if(i%2===0){ doc.setFillColor(...SOFT); doc.rect(M, y, W-2*M, h, 'F'); }
+    doc.text(lines, M+10, y+15); doc.text(String(+it.qty||0), 380, y+15, {align:'right'});
+    doc.text(money(+it.price||0), 460, y+15, {align:'right'}); doc.text(money((+it.qty||0)*(+it.price||0)), W-M-10, y+15, {align:'right'});
+    y+=h;
+  });
+  y+=18; const row=(l,v,b)=>{ doc.setFont('helvetica',b?'bold':'normal'); doc.text(l, 440, y, {align:'right'}); doc.text(v, W-M-10, y, {align:'right'}); y+=17; };
+  doc.setFontSize(10); row('Subtotal', money(t.sub));
+  if(t.disc) row('Discount', '-'+money(t.disc)); if(t.tax) row('Tax ('+(+o.tax)+'%)', money(t.tax)); if(t.dep) row('Deposit paid', '-'+money(t.dep));
+  doc.setDrawColor(...CORAL); doc.setLineWidth(1); doc.line(330, y-6, W-M, y-6); y+=14;
+  doc.setFontSize(14); doc.setTextColor(...CORAL); row('Balance due', money(t.due), true);
+  doc.setTextColor(...INK); y+=14;
+  const block=(title, text)=>{ if(!text) return; const lines=doc.splitTextToSize(text, W-2*M); if(y+lines.length*13+30 > 740){ doc.addPage(); y=60; }
+    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...CORAL); doc.text(title, M, y);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...INK); doc.text(lines, M, y+15); y+=lines.length*13+30; };
+  block('HOW TO PAY', o.pay); block('NOTES', o.notes);
+  doc.setFont('times','italic'); doc.setFontSize(12); doc.setTextColor(...CORAL); doc.text('Thank you for your order!', W/2, 760, {align:'center'});
+  const safe=(o.cname||'customer').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
+  doc.save(o.num+'-'+safe+'.pdf'); $('msg').textContent='PDF downloaded ✓ (also saved below)';
+});
+
+fresh(); renderSaved();
+}
+</script>
+</body>
+</html>
