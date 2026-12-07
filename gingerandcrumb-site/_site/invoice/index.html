@@ -61,7 +61,7 @@ button{font:800 15px 'Nunito',sans-serif;border:0;border-radius:999px;padding:11
       <div class="card">
         <h2>Invoice</h2>
         <div class="row3">
-          <div class="f"><label for="num">Invoice #</label><input id="num"></div>
+          <div class="f"><label for="num">Invoice #</label><input id="num" inputmode="numeric"></div>
           <div class="f"><label for="date">Date</label><input id="date" type="date"></div>
           <div class="f"><label for="due">Due</label><input id="due" placeholder="On pickup"></div>
         </div>
@@ -175,14 +175,15 @@ function calc(){
 $('pay').addEventListener('change', () => store.set('gc_pay', $('pay').value));
 
 const FIELDS = ['num','date','due','cname','cemail','cphone','pickup','event','disc','tax','dep','notes','pay'];
-function nextNum(){ const y=new Date().getFullYear(); const n=store.get('gc_inv_counter_'+y, 0)+1; return 'GC-'+y+'-'+String(n).padStart(3,'0'); }
+const FIRST_NUM = 7654;
+function nextNum(){ return String(Math.max(FIRST_NUM, store.get('gc_inv_last', FIRST_NUM-1)+1)); }
 function fresh(){
   FIELDS.forEach(f => $(f).value=''); items=[]; $('num').value=nextNum(); $('date').value=today(); $('due').value='On pickup';
   $('pay').value=store.get('gc_pay', DEFAULT_PAY); renderItems(); $('msg').textContent='';
 }
 function current(){ const o={items:JSON.parse(JSON.stringify(items))}; FIELDS.forEach(f => o[f]=$(f).value); o.total=totals().due; return o; }
 function load(o){ FIELDS.forEach(f => $(f).value=o[f]??''); items=o.items||[]; renderItems(); }
-function bumpCounter(num){ const m=String(num).match(/^GC-(\d{4})-(\d+)$/); if(m){ const k='gc_inv_counter_'+m[1]; if(+m[2] > store.get(k,0)) store.set(k, +m[2]); } }
+function bumpCounter(num){ const n=parseInt(String(num).replace(/\D/g,''),10); if(n && n > store.get('gc_inv_last', FIRST_NUM-1)) store.set('gc_inv_last', n); }
 function save(){
   const o=current(); if(!o.cname && !o.items.length){ $('msg').textContent='Add a customer or an item first.'; return null; }
   const list=store.get('gc_invoices', []); const i=list.findIndex(x => x.num===o.num);
@@ -218,7 +219,7 @@ $('pdf').addEventListener('click', () => {
   doc.text(['Home bakery · Richmond Hill, ON','orders@gingerandcrumb.ca · gingerandcrumb.ca'], M+80, 72);
   doc.setTextColor(...CORAL); doc.setFont('times','bold'); doc.setFontSize(28); doc.text('INVOICE', W-M, 56, {align:'right'});
   doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...INK);
-  doc.text([o.num, 'Date: '+fmtDate(o.date), o.due ? 'Due: '+o.due : ''].filter(Boolean), W-M, 74, {align:'right'});
+  doc.text(['Invoice #'+o.num, 'Date: '+fmtDate(o.date), o.due ? 'Due: '+o.due : ''].filter(Boolean), W-M, 74, {align:'right'});
   let y=150;
   doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...CORAL); doc.text('BILL TO', M, y);
   doc.setTextColor(...INK); doc.setFontSize(12); doc.text(o.cname||'', M, y+17);
@@ -252,7 +253,7 @@ $('pdf').addEventListener('click', () => {
   block('HOW TO PAY', o.pay); block('NOTES', o.notes);
   doc.setFont('times','italic'); doc.setFontSize(12); doc.setTextColor(...CORAL); doc.text('Thank you for your order!', W/2, 760, {align:'center'});
   const safe=(o.cname||'customer').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
-  doc.save(o.num+'-'+safe+'.pdf'); $('msg').textContent='PDF downloaded ✓ (also saved below)';
+  doc.save('Invoice-'+o.num+'-'+safe+'.pdf'); $('msg').textContent='PDF downloaded ✓ (also saved below)';
 });
 
 fresh(); renderSaved();
