@@ -29,6 +29,7 @@ permalink: /index.html
     <ul>
       {% if giveaway.promote %}<li><a class="nav-gw" href="/giveaway/">Giveaway</a></li>{% endif %}
       <li><a href="#menu">Menu</a></li>
+      <li><a href="#cookiegram">Cookiegram</a></li>
       {% if testimonials.show %}<li><a href="#reviews">Reviews</a></li>{% endif %}
       <li><a href="#request">Events</a></li>
       {% if availability.show %}<li><a href="#availability">Availability</a></li>{% endif %}
@@ -178,6 +179,100 @@ permalink: /index.html
     <a class="btn" href="#request">Plan your celebration</a>
   </div>
 </section>
+
+<section id="cookiegram">
+  <div class="wrap"><div class="paper sheet">
+    <div class="title"><span class="k">Send a sweet surprise</span><h2>Send a Cookiegram</h2><p>Treat someone to fresh, homemade cookies. Sign it with your name or keep it a secret, and I'll deliver it myself or have it ready for pickup.</p></div>
+    <div class="request-grid">
+      <div class="request-side">
+        <h3>How it works</h3>
+        <ol class="cg-steps">
+          <li>Pick the cookies and add a card message.</li>
+          <li>Choose whether to sign it or stay anonymous.</li>
+          <li>Pick delivery or pickup. I'll text you to confirm the date and payment.</li>
+        </ol>
+        <h3>Delivery</h3>
+        <ul class="cg-fees">
+          <li><span>Richmond Hill</span><b>$20</b></li>
+          <li><span>Vaughan</span><b>$30</b></li>
+          <li><span>Anywhere else</span><b>$40</b></li>
+          <li><span>Pick up yourself</span><b>Free</b></li>
+        </ul>
+        <p style="margin:14px 0 0;font-size:.92rem;color:var(--muted)">Anonymous means the person receiving it won't see your name. I'll only use your details to confirm your order.</p>
+      </div>
+      <form class="request-form cg-form" action="https://formspree.io/f/{{ s.formspree_id }}" method="POST">
+        <input type="hidden" name="_subject" value="New Cookiegram: {{ s.business_name }}">
+        <input type="hidden" name="Request type" value="Cookiegram">
+        <p class="cg-h full">Your cookies</p>
+        <div class="field full"><label for="cg-cookie">Cookies</label>
+          <select id="cg-cookie" name="Cookies" required>
+            <option value="">Choose your cookies</option>
+            {% if holiday.show %}<option value="{{ holiday.title }} (a dozen, up to 4 flavours)" data-price="{{ holiday.price }}">{{ holiday.title }}: a dozen, up to 4 flavours · {{ holiday.price }}</option>{% endif %}
+            {% for g in menu.groups %}{% if "ookie" in g.title %}<optgroup label="{{ g.title }}">{% for it in g.items %}{% if it.available and "dozen" in it.price %}<option value="{{ it.name }}" data-price="{{ it.price }}">{{ it.name }} · {{ it.price }}</option>{% endif %}{% endfor %}</optgroup>{% endif %}{% endfor %}
+          </select>
+        </div>
+        <div class="field"><label for="cg-qty">How many?</label>
+          <select id="cg-qty" name="Quantity"><option value="1">1 dozen (or 1 box)</option><option value="2">2 dozen (or 2 boxes)</option><option value="3">3 dozen (or 3 boxes)</option></select>
+        </div>
+        <div class="field"><label for="cg-flav">Flavours <span class="hint">(for the box)</span></label><input id="cg-flav" name="Box flavours" type="text" placeholder="e.g. sugar, gingerbread crinkle"></div>
+        <div class="field full"><label for="cg-msg">Card message</label><textarea id="cg-msg" name="Card message" placeholder="e.g. Happy birthday! Someone thinks you're the sweetest." maxlength="300" required></textarea></div>
+        <div class="field full"><span class="label-t" id="cg-sign-l">Sign the card</span>
+          <div class="pick-list" role="radiogroup" aria-labelledby="cg-sign-l">
+            <label class="pick-item"><input type="radio" name="Signed" value="Anonymous (do NOT tell the recipient who sent it)" checked><span>Keep it anonymous</span></label>
+            <label class="pick-item"><input type="radio" name="Signed" value="From the sender (use their name)"><span>Sign it from me</span></label>
+          </div>
+        </div>
+
+        <p class="cg-h full">Delivery or pickup</p>
+        <div class="field full"><span class="label-t" id="cg-del-l">How should it get there?</span>
+          <div class="pick-list" role="radiogroup" aria-labelledby="cg-del-l">
+            <label class="pick-item"><input type="radio" name="Delivery" value="Delivery: Richmond Hill ($20)" data-fee="20" required><span>Deliver in Richmond Hill · $20</span></label>
+            <label class="pick-item"><input type="radio" name="Delivery" value="Delivery: Vaughan ($30)" data-fee="30"><span>Deliver in Vaughan · $30</span></label>
+            <label class="pick-item"><input type="radio" name="Delivery" value="Delivery: other area ($40)" data-fee="40"><span>Deliver anywhere else · $40</span></label>
+            <label class="pick-item"><input type="radio" name="Delivery" value="Pickup in Richmond Hill (free)" data-fee="0"><span>I'll pick it up · Free</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="cg-date">Date you'd like it</label><input id="cg-date" name="Date wanted" type="date" required></div>
+        <div class="field cg-del"><label for="cg-rname">Recipient's name</label><input id="cg-rname" name="Recipient name" type="text"></div>
+        <div class="field full cg-del"><label for="cg-addr">Delivery address <span class="hint">(street, city, postal code)</span></label><input id="cg-addr" name="Delivery address" type="text" autocomplete="off"></div>
+        <div class="field cg-del"><label for="cg-rphone">Recipient's phone <span class="hint">(optional, only if I can't find them)</span></label><input id="cg-rphone" name="Recipient phone" type="tel" autocomplete="off"></div>
+
+        <p class="cg-h full">Your details <span class="hint">(kept private)</span></p>
+        <div class="field"><label for="cg-name">Your name</label><input id="cg-name" name="Name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="cg-phone">Your phone</label><input id="cg-phone" name="Phone" type="tel" autocomplete="tel" required></div>
+        <div class="field full"><label for="cg-email">Your email</label><input id="cg-email" name="email" type="email" autocomplete="email" required></div>
+
+        <div class="field full cg-total" id="cg-total" hidden aria-live="polite">
+          <p><span>Cookies</span><b id="cg-t-cookies">$0</b></p>
+          <p><span>Delivery</span><b id="cg-t-del">$0</b></p>
+          <p class="cg-sum"><span>Estimated total</span><b id="cg-t-sum">$0</b></p>
+          <input type="hidden" name="Estimated total" id="cg-t-field" value="">
+        </div>
+        <div class="submit-row"><button class="btn" type="submit">Send my Cookiegram</button><p>I'll text you within 24 hours to confirm.</p></div>
+      </form>
+    </div>
+  </div></div>
+</section>
+<script>
+(function(){
+  var f=document.querySelector('.cg-form'); if(!f) return;
+  var sel=f.querySelector('#cg-cookie'), qty=f.querySelector('#cg-qty'), box=f.querySelector('#cg-total');
+  function per(p){var m=String(p||'').match(/\$(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0}
+  function upd(){
+    var o=sel.options[sel.selectedIndex], c=o&&o.value?per(o.getAttribute('data-price'))*parseInt(qty.value,10):0;
+    var d=f.querySelector('input[name="Delivery"]:checked'), fee=d?parseFloat(d.getAttribute('data-fee')):null;
+    var deliver=fee!==null&&fee>0;
+    f.querySelectorAll('.cg-del').forEach(function(el){el.hidden=fee===0});
+    f.querySelector('#cg-rname').required=deliver; f.querySelector('#cg-addr').required=deliver;
+    box.hidden=!(c||fee!==null);
+    f.querySelector('#cg-t-cookies').textContent='$'+c;
+    f.querySelector('#cg-t-del').textContent=fee===null?'Choose an option':(fee?'$'+fee:'Free');
+    var t=c+(fee||0); f.querySelector('#cg-t-sum').textContent='$'+t;
+    f.querySelector('#cg-t-field').value=box.hidden?'':'$'+t+' (cookies $'+c+' + delivery $'+(fee||0)+')';
+  }
+  f.addEventListener('change',upd); upd();
+})();
+</script>
 
 <section id="request">
   <div class="wrap"><div class="paper sheet">
