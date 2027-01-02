@@ -1,16 +1,8 @@
 {
   "groups": [
     {
-      "title": "Holiday cookie specials",
+      "title": "Cookies",
       "items": [
-        {
-          "name": "Drop-style sugar cookies",
-          "description": "Soft, buttery sugar cookies loaded with red, green and white sprinkles.",
-          "price": "$16 / dozen",
-          "icon": "cookie",
-          "photo": "/images/menu/sugar-cookies.jpg",
-          "available": true
-        },
         {
           "name": "Soft gingerbread",
           "description": "Molasses, fresh ginger and lemon icing. Our namesake cookie.",
@@ -19,27 +11,6 @@
           "photo": "",
           "available": true
         },
-        {
-          "name": "Iced oatmeal cookies",
-          "description": "Chewy oatmeal cookies finished with a sweet icing.",
-          "price": "$16 / dozen",
-          "icon": "cookie",
-          "photo": "",
-          "available": true
-        },
-        {
-          "name": "Gingerbread crinkle cookies",
-          "description": "Our crinkle cookie in warm gingerbread spice, rolled in icing sugar.",
-          "price": "$15 / dozen",
-          "icon": "ginger",
-          "photo": "/images/menu/gingerbread-crinkle.jpg",
-          "available": true
-        }
-      ]
-    },
-    {
-      "title": "Cookies",
-      "items": [
         {
           "name": "Classic chocolate chip",
           "description": "Brown butter, chunks of semi-sweet chocolate, flaky salt.",

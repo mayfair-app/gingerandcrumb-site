@@ -33,7 +33,7 @@
     "Evening (4pm to 7pm)"
   ],
   "announcement": {
-    "show": true,
+    "show": false,
     "text": "Holiday Cookie Boxes: only 30 this year · orders close Dec 12",
     "link_text": "Reserve yours"
   },
